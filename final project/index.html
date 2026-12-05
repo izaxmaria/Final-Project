@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title>My Book Tracker | Home</title>
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <link rel="stylesheet" href="styles/main.css">
+    </head>
+
+    <body class="home">
+        <!--Author: Izabel Bobadilla
+            Date: 12/01/2026
+            Final Project: Home page for my book tracking website.
+        -->
+
+        <nav class="scroll-nav">
+            <ul>
+                <li><a href="current" href="index.html">Home</a></li>
+                <li><a href="childhood/index.html">Children's Books</a></li>
+                <li><a href="mystery/index.html">Mystery/Dark</a></li>
+                <li><a href="romance/index.html">Romance</a></li>
+                <li><a href="toberead/index.html">To Be Read</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="content">
+                <h1>My Book Tracker</h1>
+                <img class="center-img" src="images/main fireplace.gif" alt="Cozy library with a crackling fireplace">
+                <p>Welcome to my reading room! Scroll through to explore the books I have read or stay on this page and enjoy looped audio for relaxed reading background noise.</p>
+
+                <audio controls loop>
+                    <source src="media/king_of_the_christmas-fireplace-loop-original-noise-178209.mp3" type="audio/mpeg">
+                    <p>Your browser does not support the audio type.</p>
+                </audio>
+
+                <h2>Current Reads</h2>
+                <table class="log-table">
+                    <thead>
+                        <tr><th>Title</th><th>Author</th><th>Genre</th><th>Progress (pg. #)</th></tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>Sense and Sensiblity</td><td>Jane Austen</td><td>Romance Fiction</td><td>74/400</td></tr>
+                        <tr><td>While Oleander</td><td>Janet Fitch</td><td>Domestic/Urban Fiction</td><td>150/764</td></tr>
+                    </tbody>
+                </table>
+
+                <p>Want to chat about books? <a href="mailto:izabelmromero@gmail.com">Email Me!</a></p>
+            </div>
+        </main>
+
+    </body>
+</html>

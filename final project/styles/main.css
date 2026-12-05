@@ -1,0 +1,329 @@
+/* 
+Author: Izabel Bobadilla
+Date: 12/01/2026
+Final Project: CSS stylesheet for a book tracking website.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    position: relative;
+    background-size: 200px auto;
+}
+
+body.home {background: black url("../images/rose.jpg") repeat;}
+body.childhood {background: green url("../images/bmo.jpg") repeat;}
+body.mystery {background: #222 url("../images/glass.jpg") repeat;}
+body.romance {background: #2e7d5b url("../images/lilypad.jpg") repeat;}
+body.toberead {background: #444 url("../images/cat.jpg") repeat;}
+
+
+body.home, body.childhood, body.mystery, body.romance, body.toberead {
+    background-size: 200px auto;
+}
+
+.scroll-nav {
+    background-color: #f4ead5;
+    border-bottom: 4px solid #6b2a1a;
+    border-radius: 0 0 12px 12px;
+    padding: 0.75em 1em;
+}
+
+.scroll-nav ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em 1.25em;
+}
+
+.scroll-nav a {
+    color: #4b2e12;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.scroll-nav a:hover,
+.scroll-nav a:focus {
+    text-decoration: underline;
+}
+
+.scroll-nav a.current {
+    color: #a0522d;
+}
+
+main {
+    width: min(92%, 700px);
+    margin: 1em auto;
+}
+
+.content {
+    background-color: rgba(236, 228, 214, 0.92);
+    border-radius: 10px;
+    padding: 1em 1.5em;
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.center-img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0.5em auto 1em;
+    image-rendering: pixelated;
+}
+
+h1, h2 {
+    padding: 0.25em 0;
+}
+
+.content ul,
+.content ol {
+    display: inline-block;
+    text-align: left;
+    padding-left: 1.5em;
+    margin-bottom: 1em;
+}
+
+.content li {
+    padding-bottom: 0.25em;
+}
+
+.classical, .modern {
+    margin-top: 1em;
+}
+
+.hotspot-wrap {
+    position: relative;
+    width: min(100%, 500px);
+    margin: 0.5em auto 1em;
+}
+
+.hotspot-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.hotspot {
+    position: absolute;
+    display: block;
+    border-radius: 10px;
+}
+
+.hotspot:hover,
+.hotspot:focus {
+    outline: 3px dashed white;
+}
+
+.scroll-panel {
+    --w: min(92vw, 700px);
+    width: var(--w);
+    margin: 1.5em;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    color: #4b2e12;
+    text-align: center;
+    font-size: clamp(11px, calc(var(--w) * 0.02), 14px);
+}
+
+main:has(> .scroll-panel) {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-panel {
+    margin: 1.5em 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.scroll-panel h1,
+.scroll-panel > p {
+    flex: none;
+}
+
+.scroll-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.5em;
+    scrollbar-width: thin;
+    scrollbar-color: #4b2e12 transparent;
+}
+
+body.toberead .scroll-list {
+    scrollbar-color: #f3e3bf transparent;
+}
+
+body.toberead .scroll-panel {
+    background-image: url("../images/tobereadframe.jpg");
+    aspect-ratio: 1199 / 741;
+    padding: calc(var(--w) * 0.11);
+    color: #f3e3bf;
+}
+
+body.mystery .scroll-panel {
+    background-image: url("../images/mysteryframe.jpg");
+    aspect-ratio: 1199 / 760;
+    padding: calc(var(--w) * 0.11);
+    border-radius: calc(var(--w) * 0.03);
+}
+
+body.childhood .scroll-panel {
+    background-image: url("../images/childhoodframe.jpg");
+    aspect-ratio: 648 / 435;
+    padding: calc(var(--w) * 0.08);
+}
+
+body.romance .scroll-panel {
+    background-image: url("../images/romanceframe.jpg");
+    aspect-ratio: 828 / 552;
+    padding: calc(var(--w) * 0.12) calc(var(--w) * 0.17);
+}
+
+.scroll-panel h1 {
+    font-size: 1.5em;
+    line-height: 1.15;
+    padding: 0.1em 0 0.15em;
+}
+
+.scroll-panel h2 {
+    font-size: 1.2em;
+    padding: 0.5em 0 0.15em;
+}
+
+.scroll-panel ol {
+    display: inline-block;
+    text-align: left;
+    padding-left: 1.5em;
+    margin: 0 0 0.5em;
+    line-height: 1.5;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1em;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 0.4em 1em;
+    background-color: #4b2e12;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover,
+.back-btn:focus {
+    background-color: #a0522d;
+}
+
+.scroll-panel .back-btn {
+    font-size: 0.85em;
+    margin-top: 0.5em;
+}
+
+body.toberead .back-btn {
+    background-color: #f3e3bf;
+    color: #2b1b0a;
+}
+
+body.toberead .back-btn:hover,
+body.toberead .back-btn:focus {
+    background-color: white;
+}
+
+.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1em;
+}
+
+.log-table th,
+.log-table td {
+    border: 1px solid #4b2e12;
+    padding: 0.4em;
+}
+
+.log-table th {
+    background-color: #4b2e12;
+    color: white;
+}
+
+.book-form label {
+    display: block;
+    margin-top: 0.75em;
+}
+
+.book-form input {
+    width: 100%;
+    max-width: 350px;
+    padding: 0.4em;
+}
+
+.book-form input[type="submit"] {
+    width: auto;
+    margin-top: 1em;
+    background-color: #4b2e12;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+audio {
+    width: 100%;
+    max-width: 350px;
+    padding-top: 0.5em;
+}
+
+@media only screen and (max-width: 600px) {
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .scroll-panel {
+        aspect-ratio: auto;
+        min-height: 60vh;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    .scroll-nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200px;
+        aspect-ratio: 401 / 677;
+        padding: 88px 40px 55px 42px;
+        background: url("../images/scroll.png") no-repeat center / 100% 100%;
+        border: none;
+        border-radius: 16px;
+        z-index: 10;
+    }
+
+    .scroll-nav ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0.5em;
+    }
+}
